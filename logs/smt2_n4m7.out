@@ -1,0 +1,98 @@
+n4m7_c0_6 unsat clauses=806 t=10s
+n4m7_c0_3 unsat clauses=842 t=11s
+  control base-only: sat   control first 758 of 842 clauses: sat
+n4m7_c0_5 unsat clauses=824 t=13s
+  control base-only: sat   control first 726 of 806 clauses: sat
+n4m7_c0_4 unsat clauses=905 t=15s
+n4m7_c0_2 unsat clauses=824 t=15s
+  control base-only: sat   control first 742 of 824 clauses: sat
+n4m7_c1_2 unsat clauses=1003 t=19s
+  control base-only: sat   control first 815 of 905 clauses: sat
+n4m7_c0_1 unsat clauses=852 t=21s
+  control base-only: sat   control first 742 of 824 clauses: sat
+n4m7_c0_0 unsat clauses=1217 t=27s
+  control base-only: sat   control first 903 of 1003 clauses: sat
+n4m7_c1_3 unsat clauses=827 t=17s
+  control base-only: sat   control first 767 of 852 clauses: sat
+n4m7_c1_0 unsat clauses=995 t=31s
+n4m7_c2_0 unsat clauses=843 t=13s
+  control base-only: sat   control first 745 of 827 clauses: sat
+n4m7_c1_6 unsat clauses=759 t=17s
+n4m7_c1_4 unsat clauses=768 t=24s
+n4m7_c1_5 unsat clauses=875 t=23s
+  control base-only: sat   control first 1096 of 1217 clauses: sat
+  control base-only: sat   control first 692 of 768 clauses: sat
+  control base-only: sat   control first 788 of 875 clauses: sat
+n4m7_c2_1 unsat clauses=830 t=19s
+  control base-only: sat   control first 759 of 843 clauses: sat
+n4m7_c2_3 unsat clauses=835 t=11s
+  control base-only: sat   control first 684 of 759 clauses: sat
+  control base-only: sat   control first 896 of 995 clauses: sat
+n4m7_c2_5 unsat clauses=821 t=8s
+n4m7_c2_4 unsat clauses=767 t=12s
+  control base-only: sat   control first 747 of 830 clauses: sat
+  control base-only: sat   control first 739 of 821 clauses: sat
+n4m7_c2_6 unsat clauses=842 t=13s
+  control base-only: sat   control first 691 of 767 clauses: sat
+n4m7_c3_0 unsat clauses=895 t=15s
+  control base-only: sat   control first 758 of 842 clauses: sat
+n4m7_c3_1 unsat clauses=957 t=16s
+n4m7_c3_4 unsat clauses=697 t=11s
+  control base-only: sat   control first 806 of 895 clauses: sat
+n4m7_c3_5 unsat clauses=829 t=11s
+n4m7_c3_2 unsat clauses=803 t=20s
+n4m7_c3_6 unsat clauses=665 t=10s
+  control base-only: sat   control first 752 of 835 clauses: sat
+  control base-only: sat   control first 723 of 803 clauses: sat
+n4m7_c1_1 unsat clauses=1155 t=77s
+  control base-only: sat   control first 599 of 665 clauses: sat
+  control base-only: sat   control first 628 of 697 clauses: sat
+  control base-only: sat   control first 747 of 829 clauses: sat
+n4m7_c4_0 unsat clauses=871 t=13s
+n4m7_c2_2 unsat clauses=1047 t=51s
+  control base-only: sat   control first 862 of 957 clauses: sat
+n4m7_c4_2 unsat clauses=753 t=10s
+n4m7_c4_3 unsat clauses=743 t=11s
+  control base-only: sat   control first 784 of 871 clauses: sat
+n4m7_c4_5 unsat clauses=774 t=10s
+  control base-only: sat   control first 678 of 753 clauses: sat
+n4m7_c4_1 unsat clauses=658 t=17s
+n4m7_c4_6 unsat clauses=632 t=11s
+  control base-only: sat   control first 669 of 743 clauses: sat
+  control base-only: sat   control first 697 of 774 clauses: sat
+  control base-only: sat   control first 943 of 1047 clauses: sat
+  control base-only: sat   control first 569 of 632 clauses: sat
+  control base-only: sat   control first 593 of 658 clauses: sat
+n4m7_c5_2 unsat clauses=755 t=8s
+n4m7_c3_3 unsat clauses=1092 t=49s
+n4m7_c5_0 unsat clauses=869 t=20s
+n4m7_c5_1 unsat clauses=869 t=19s
+n4m7_c5_6 unsat clauses=688 t=8s
+  control base-only: sat   control first 680 of 755 clauses: sat
+n4m7_c5_3 unsat clauses=746 t=15s
+  control base-only: sat   control first 620 of 688 clauses: sat
+  control base-only: sat   control first 783 of 869 clauses: sat
+n4m7_c5_4 unsat clauses=753 t=18s
+  control base-only: sat   control first 678 of 753 clauses: sat
+n4m7_c4_4 unsat clauses=1095 t=47s
+n4m7_c6_0 unsat clauses=776 t=15s
+n4m7_c6_2 unsat clauses=805 t=11s
+  control base-only: sat   control first 783 of 869 clauses: sat
+n4m7_c6_1 unsat clauses=804 t=15s
+  control base-only: sat   control first 699 of 776 clauses: sat
+  control base-only: sat   control first 986 of 1095 clauses: sat
+n4m7_c6_3 unsat clauses=672 t=11s
+  control base-only: sat   control first 672 of 746 clauses: sat
+  control base-only: sat   control first 724 of 804 clauses: sat
+  control base-only: sat   control first 725 of 805 clauses: sat
+  control base-only: sat   control first 983 of 1092 clauses: sat
+n4m7_c6_4 unsat clauses=609 t=11s
+  control base-only: sat   control first 549 of 609 clauses: sat
+n4m7_c6_5 unsat clauses=789 t=10s
+  control base-only: sat   control first 605 of 672 clauses: sat
+n4m7_c5_5 unsat clauses=1122 t=49s
+  control base-only: sat   control first 711 of 789 clauses: sat
+  control base-only: sat   control first 1040 of 1155 clauses: sat
+  control base-only: sat   control first 1010 of 1122 clauses: sat
+n4m7_c6_6 unsat clauses=1061 t=47s
+  control base-only: sat   control first 955 of 1061 clauses: sat
