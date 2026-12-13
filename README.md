@@ -3,7 +3,7 @@
 **Fırat Mıhcı** · Independent Researcher  
 **AI co-author of the repository** · Anthropic Claude
 
-[Read the paper (PDF)](Mihci-EFX-Four-Agents-Eight-Goods.pdf) · [LaTeX source](main.tex) · [Search code](code/cegar_par.py) · [Final constraint lists](data/) · [Search log](logs/par_n4m8.out) · [Re-check log](logs/recheck_n4m8.out)
+[Read the paper (PDF)](Mihci-EFX-Four-Agents-Eight-Goods.pdf) · [LaTeX source](main.tex) · [Search code](code/cegar_par.py) · [Final constraint lists](data-lists.zip) · [Search log](logs/par_n4m8.out) · [Re-check log](logs/recheck_n4m8.out)
 
 This repository contains a computer-assisted verification that every instance with **4 agents, 8 indivisible goods and additive nonnegative valuations** has a complete EFX allocation, in the strong form where removing *any* good from another agent's bundle, zero-valued goods included, must remove envy. The question is [ProofAtlas 411](https://www.proofatlas.ai/open-problems/) (Open Problem 2 of [Amanatidis et al.](https://arxiv.org/abs/2208.08782)). This is a research preprint for review. No claim of priority or peer acceptance is made.
 
@@ -20,7 +20,7 @@ Each of four agents values each of eight goods by a nonnegative number; a bundle
 3. **Certificate per cube.** For each cube there is a list S of allocations such that "the profile lies in the cube and no allocation of S is EFX" is unsatisfiable in linear real arithmetic. Then every profile in the cube has an EFX allocation in S.
 4. **Finding the lists.** A counterexample-guided loop: z3 proposes a profile that defeats every allocation in S; a C program enumerates all 4^8 = 65,536 allocations under it; the EFX ones are added to S. Floating point only chooses which allocations to add; an exact integer enumeration takes over when the float pass finds nothing new. The loop ends with UNSAT or with an exactly verified counterexample. None arose.
 
-The search is not part of the proof. The proof is the 64 lists in [data/](data/) and the 64 UNSAT verdicts on the formulas built from them.
+The search is not part of the proof. The proof is the 64 lists in [data-lists.zip](data-lists.zip) (unpack with `unzip data-lists.zip -d data`) and the 64 UNSAT verdicts on the formulas built from them.
 
 ## Results
 
@@ -101,7 +101,7 @@ Note that `cegar_par.py` resumes from `code/state/`; delete that folder to searc
 | [code/verify_exact.py](code/verify_exact.py) | Exact rational count of EFX allocations for a candidate counterexample |
 | [code/xcheck.py](code/xcheck.py) | Cross-check of `efxcheck` against an exact count (run from `code/` after compiling) |
 | [code/earlier/](code/earlier/) | Earlier single-solver versions (`cegar.py`, `cegar_lra.py`), the first local search (`efxsearch.c`) and its checker (`verify.py`); kept as a record. `cegar.py` and `cegar_lra.py` append to a `logs/` folder beside them and need `efxcheck` there |
-| [data/](data/) | Final lists: `n4m8_c<c1>_<c2>.allocs` (one allocation per line, digit g = owner of good g) and `.status` (verdict, list size, rounds, time) for all 64 cubes; also the (3, 6) and (4, 7) lists |
+| [data-lists.zip](data-lists.zip) | Final lists (unpack with `unzip data-lists.zip -d data`): `n4m8_c<c1>_<c2>.allocs` (one allocation per line, digit g = owner of good g) and `.status` (verdict, list size, rounds, time) for all 64 cubes; also the (3, 6) and (4, 7) lists |
 | [logs/](logs/) | Search, re-check and validation logs listed above |
 
 **Changes to the original scripts.** `recheck.py` gained an optional fourth argument, the folder of lists (default `state/` beside the script, as before), so that it can read `../data`. No other script was changed. `smt2_check.py`, `spotcheck.py` and `xcheck.py` were written for this repository.
