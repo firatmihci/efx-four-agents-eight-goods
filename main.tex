@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={EFX allocations for four agents and eight additive goods: an independent computer-assisted verification},pdfauthor={Fırat Mıhcı},pdfsubject={Fair division, computer-assisted proof}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{\vspace{-1.4cm}\bfseries EFX allocations exist for four agents and\\eight additive goods: an independent\\computer-assisted verification}
+\author{F{\i}rat M{\i}hc{\i}\\[3pt]\small Independent Researcher}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We verify by computer that every fair-division instance with four agents, eight indivisible goods and additive nonnegative valuations has a complete allocation that is envy-free up to any good in the strong sense, where removing any good from another agent's bundle, including a good of value zero, must remove envy. Alkassar, Fouz and Mehlhorn recently announced this case and the case of nine goods with a different machine-checked proof. Our verification was developed before we knew of their work and shares no code with it. After three short reduction lemmas the valuation space splits into 64 regions. For each region, a counterexample-guided search with the SMT solver z3 builds a finite list of allocations and proves that every valuation profile in the region makes one of them EFX. The 64 lists hold 173{,}736 allocations. The search took four and a half hours on one 12-core computer. All 64 unsatisfiability verdicts were reproduced by a second solver configuration. The lists are included, so the verdicts can be re-derived without repeating the search. The verification trusts z3 and produces no proof certificate. It settles one finite size and does not decide the general problem.
+\par\smallskip\noindent\textit{AI disclosure.} F{\i}rat M{\i}hc{\i} directed the project. Anthropic Claude designed and ran the search, checked it and drafted the note.
+\end{abstract}
+
+\section{Problem and known results}
+There are $n$ agents and a set $M$ of $m$ indivisible goods. Agent $i$ has an additive valuation $v_i$ with $v_i(g)\ge0$ for every good $g$ and $v_i(S)=\sum_{g\in S}v_i(g)$. A complete allocation is a partition $X=(X_1,\dots,X_n)$ of $M$, where bundles may be empty. It is \emph{EFX} if
+\begin{equation}\label{eq:efx}
+ v_i(X_i)\ \ge\ v_i(X_j\setminus\{g\})\qquad\text{for all agents } i\ne j \text{ and all goods } g\in X_j .
+\end{equation}
+Goods of value zero to $i$ are not excluded, so a zero-valued good inside $X_j$ forces $v_i(X_i)\ge v_i(X_j)$. This strong form is sometimes written EFX$_0$; it implies the weaker form that only removes goods of positive value. Whether every additive instance admits an EFX allocation is Open Problem~2 of the survey by Amanatidis et al.\ \cite{survey} and is listed as problem 411 in the 5 December 2026 edition of ProofAtlas \cite{pa}.
+
+EFX allocations exist for two agents \cite{pr} and for three additive agents \cite{cgm}. Mahara proved existence for any number of agents with general monotone valuations when $m\le n+3$ \cite{mahara}. For four additive agents, Berger, Cohen, Feldman and Fiat found EFX allocations that leave at most one good unallocated \cite{bcff}. Beyond additivity, Akrami et al.\ constructed a counterexample with three agents and eight goods under submodular valuations, found with SAT and SMT solvers, which extends to $n\ge3$ and $m\ge n+5$ \cite{need}. No additive counterexample is known. With the results above, the smallest additive sizes left open were four agents with eight or nine goods.
+
+\paragraph{Priority.}
+A literature search on 13 December 2026, made after our computation was complete, found the preprint of Alkassar, Fouz and Mehlhorn \cite{afm} (arXiv, 9 August 2026). It proves Theorem~\ref{thm:main} below for $m\le9$ in the same strong form, with a hand-proved lemma layer, a cover of the valuation space by 36{,}152 canonical regions and their refinements, and 122{,}553 QF\_LRA certificates checked with z3 4.16.0. The case $m=8$ is reported there as established twice, by an earlier project at that size and as a corollary of the case $m=9$. The present note is therefore not a new result. It is an independent second verification of the case $m=8$ with a different decomposition, a different encoding and a far smaller computation. We found no other work settling $(4,8)$ or a larger additive size.
+
+\section{The theorem}
+\begin{theorem}\label{thm:main}
+Every instance with four agents, eight goods and additive valuations $v_i(g)\in\R_{\ge0}$ has a complete allocation satisfying \eqref{eq:efx}.
+\end{theorem}
+The proof combines the reduction of Section~\ref{sec:red} with 64 unsatisfiability verdicts of the SMT solver z3 \cite{z3}, one per region, on formulas built from the published allocation lists. Section~\ref{sec:cegar} explains how the lists were found. That search is not part of the proof: only the final formulas and their verdicts are.
+
+\section{Reduction and soundness}\label{sec:red}
+Index agents $0,1,2,3$ and goods $0,\dots,7$ as in the code. Let $\cP$ be the set of profiles $v=(v_0,\dots,v_3)$ with
+\begin{gather*}
+ v_i(g)\ge0,\qquad \textstyle\sum_{g}v_i(g)=1\quad(0\le i\le3),\\
+ v_0(0)\ge v_0(1)\ge\dots\ge v_0(7),\qquad v_1(0)\ge v_2(0)\ge v_3(0).
+\end{gather*}
+For $c_1,c_2\in\{0,\dots,7\}$ let the \emph{cube} $\cP_{c_1,c_2}$ be the set of $v\in\cP$ with $v_1(c_1)\ge v_1(g)$ and $v_2(c_2)\ge v_2(g)$ for all goods $g$.
+
+\begin{lemma}[Reduction]\label{lem:red}
+If every profile in $\cP$ has an EFX allocation, then Theorem~\ref{thm:main} holds.
+\end{lemma}
+\begin{proof}
+Take any instance $w$ with four agents and eight goods. Each of the following steps turns an instance into one whose EFX allocations yield EFX allocations of the previous one.
+
+\emph{Zero rows.} Replace every row $w_i\equiv0$ by the uniform row $1/8$. Let $X$ be EFX for the new instance. For an agent with a zero row, both sides of \eqref{eq:efx} are $0$ in the original instance. For every other agent, \eqref{eq:efx} involves only its own row, which did not change. So $X$ is EFX for $w$. The same argument is Lemma~2 of \cite{afm}. (Alternatively, the zero agent can receive the empty bundle while the other three use an EFX allocation from \cite{cgm}; the comment in \texttt{cegar\_par.py} gives this argument.)
+
+\emph{Scaling.} All rows are now nonzero. Each inequality in \eqref{eq:efx} involves one agent's valuation and is homogeneous in it, so dividing row $i$ by $w_i(M)>0$ preserves the set of EFX allocations.
+
+\emph{Goods.} Relabel the goods so that agent $0$'s values are nonincreasing. Relabelling goods maps allocations bijectively and preserves \eqref{eq:efx}.
+
+\emph{Agents.} Permute agents $1,2,3$ so that their values for good $0$ are nonincreasing. This leaves agent $0$'s row and the order of goods unchanged, and permuting agents (with their bundles) preserves \eqref{eq:efx}.
+
+The result lies in $\cP$, and an EFX allocation of it, with agents and goods relabelled back, is EFX for $w$.
+\end{proof}
+
+\begin{lemma}[Cubes]\label{lem:cubes}
+$\cP=\bigcup_{c_1,c_2}\cP_{c_1,c_2}$, the union over all $64$ pairs, ties allowed.
+\end{lemma}
+\begin{proof}
+Every row attains its maximum at some good. Overlaps on ties are harmless for an existence statement.
+\end{proof}
+
+\begin{lemma}[Encoding]\label{lem:enc}
+For a complete allocation $A$ let
+\[
+ \Phi_A(v)\;=\;\bigvee_{i\ne j}\ \bigvee_{g\in A_j}\ \bigl(v_i(A_i)<v_i(A_j)-v_i(g)\bigr).
+\]
+Then $A$ is EFX at $v$ if and only if $\Phi_A(v)$ is false.
+\end{lemma}
+\begin{proof}
+$\Phi_A$ is the negation of \eqref{eq:efx}; an empty $A_j$ contributes no disjunct and no condition.
+\end{proof}
+
+For a cube write $F_{c_1,c_2}(v)$ for the conjunction of the linear constraints that define $\cP_{c_1,c_2}$. Each of these, and each disjunct of $\Phi_A$, is a linear inequality with rational coefficients in the $32$ real unknowns $v_i(g)$.
+
+\begin{corollary}\label{cor:cert}
+Suppose that for each of the $64$ cubes there is a finite list $S_{c_1,c_2}$ of allocations such that
+\begin{equation}\label{eq:unsat}
+ F_{c_1,c_2}(v)\ \wedge \bigwedge_{A\in S_{c_1,c_2}}\Phi_A(v)
+\end{equation}
+has no real solution. Then Theorem~\ref{thm:main} holds. Moreover every $v\in\cP_{c_1,c_2}$ has an EFX allocation in $S_{c_1,c_2}$.
+\end{corollary}
+\begin{proof}
+If $v\in\cP_{c_1,c_2}$ had no EFX allocation in $S_{c_1,c_2}$, then by Lemma~\ref{lem:enc} it would satisfy \eqref{eq:unsat}. Lemmas~\ref{lem:cubes} and~\ref{lem:red} finish the proof.
+\end{proof}
+
+A counterexample to EFX would satisfy $\Phi_A$ for every one of the $4^8=65{,}536$ allocations. Each list is a subset, so unsatisfiability of \eqref{eq:unsat} is the stronger statement, and adding any allocation to a list is always sound. No step of the reduction uses floating point. Formula \eqref{eq:unsat} is quantifier free over linear real arithmetic (QF\_LRA), a decidable theory.
+
+\section{The counterexample-guided search}\label{sec:cegar}
+The lists come from the script \texttt{cegar\_par.py}, which treats each cube independently in a pool of worker processes. For one cube it keeps an incremental z3 solver for QF\_LRA, initialised with $F_{c_1,c_2}$ and with the empty list $S$, and repeats:
+\begin{enumerate}
+\item Check \eqref{eq:unsat} for the current $S$. If it is unsatisfiable, record the verdict and stop.
+\item Otherwise read the model, a profile $v$ with rational entries, which by construction makes no allocation in $S$ EFX.
+\item The C program \texttt{efxcheck} enumerates all $65{,}536$ allocations under $v$ in double precision and prints up to $256$ allocations that are EFX within a tolerance of $10^{-12}$. The tolerance can only over-report, which is harmless because any allocation may be added.
+\item If none of the printed allocations is new, an exact enumeration over the integers (after multiplying $v$ by the common denominator) lists EFX allocations. If there are none, $v$ is written out as a counterexample candidate.
+\item Add the new allocations to $S$ (and to the state file of the cube) and go to step~1.
+\end{enumerate}
+\emph{Termination and completeness.} The model satisfies $\Phi_A$ for every $A\in S$ in exact arithmetic, so no allocation of $S$ is exactly EFX at $v$. Hence the exact enumeration in step~4 either finds a new allocation or certifies that $v$ is a genuine counterexample. Every round therefore adds at least one of finitely many allocations, and the loop ends after at most $65{,}536$ rounds with either an unsatisfiability verdict or an exactly verified counterexample. Floating point decides only which allocations are added, never a verdict. In the actual run the exact stage never produced a counterexample and no cube ended in any state other than unsatisfiable. The state files make an interrupted run resumable.
+
+\emph{What was checked in the code.} We re-read \texttt{cegar\_par.py} against Section~\ref{sec:red}. The constraints are nonnegativity and unit row sums for all four agents, the order $v_0(g)\ge v_0(g+1)$, the order $v_i(0)\ge v_{i+1}(0)$ for $i=1,2$, and the two maximum conditions of the cube. The clause for an allocation is the disjunction of Lemma~\ref{lem:enc} with strict inequalities and with empty bundles skipped. The digit order of allocations agrees between the C checker and the Python code. On $20$ random integer matrices with many zero entries, the EFX counts of \texttt{efxcheck} agree with an exact Python count (\texttt{logs/efxcheck\_crosscheck.out}).
+
+\section{Results}
+All runs used z3 5.5.0 through its Python interface, ten worker processes and batches of $256$ allocations, on an Apple M4 Pro (12 cores) under macOS 26.4. Table~\ref{tab:res} lists the four sizes. The three smaller ones have known answers \cite{cgm,mahara} and serve as validation; the $(2,5)$ run used the single-solver predecessor \texttt{cegar.py} without cubes.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrrrrrr}
+\hline
+$n$ & $m$ & cubes & allocations in lists & largest list & rounds & wall time\\
+\hline
+2 & 5 & 1 & 15 & 15 & 3 & under 1 s\\
+3 & 6 & 36 & 2{,}622 & 124 & 64 & 1 s\\
+4 & 7 & 49 & 41{,}419 & 1{,}217 & 573 & 36 s\\
+4 & 8 & 64 & 173{,}736 & 4{,}782 & 2{,}642 & 16{,}242 s\\
+\hline
+\end{tabular}
+\caption{Counterexample-guided search. Every cube ended unsatisfiable. Rounds are summed over cubes.}\label{tab:res}
+\end{table}
+
+For $(4,8)$ the lists have between $1{,}915$ and $4{,}782$ allocations. The slowest cube was $(c_1,c_2)=(0,0)$, where agents $0,1,2$ all value good $0$ most; it needed $107$ rounds and the whole wall time of $16{,}242$ seconds, while the other $63$ cubes had finished after $10{,}693$ seconds. The cube times add up to $91{,}634$ seconds. This matches the observation of \cite{afm} that the work concentrates where the agents share a top good. No counterexample candidate arose at any size. Repeating the $(3,6)$ and $(4,7)$ runs gives the same verdicts with somewhat different lists, since the models z3 returns depend on timing (\texttt{logs/rerun\_*.out}).
+
+\section{Independent re-checks}
+The proof rests on the $64$ verdicts for the final formulas, not on the search history. We re-derived them in four ways.
+
+\paragraph{Second solver configuration.} The script \texttt{recheck.py} rebuilds each cube's formula \eqref{eq:unsat} from the stored list alone, in a fresh process, and solves it once with z3's default solver instead of the incremental QF\_LRA solver. All $64$ cubes are unsatisfiable again (\texttt{logs/recheck\_n4m8.out}). The times per cube range from $131$ to $5{,}014$ seconds, $40{,}167$ seconds in total and about $84$ minutes of wall time on ten workers. The same check for $(4,7)$ also gives unsatisfiable in all $49$ cubes.
+
+\paragraph{Separate encoder and solver binary.} The script \texttt{smt2\_check.py} was written separately from the search code, directly from Section~\ref{sec:red}. It writes each cube as a plain SMT-LIB~2 file, with every disjunct in the form $v_i(A_i)+v_i(g)<v_i(A_j)$, and runs a separately installed z3 4.16.0 binary. As negative controls it also solves the cube constraints alone and the formula with the last tenth of the list removed; both must be satisfiable, which shows that the verdict depends on the full list. For $(4,7)$ all $49$ cubes are unsatisfiable and all $98$ controls satisfiable (\texttt{logs/smt2\_n4m7.out}). We did not run this pass for $(4,8)$; its cost is of the order of the re-check above.
+
+\paragraph{Solver-free spot check.} By Corollary~\ref{cor:cert}, every profile in a cube has an EFX allocation in that cube's list. The script \texttt{spotcheck.py} draws random integer profiles, brings each into the canonical form of Lemma~\ref{lem:red}, looks up its cube and searches the list in exact integer arithmetic. Of $60{,}000$ profiles (uniform, sparse with many zeros, and near-identical rows, the hard case), none failed. With every list cut to its first $20$ allocations, $2{,}799$ of $3{,}000$ profiles fail, so the test can detect missing allocations (\texttt{logs/spotcheck\_*.out}). This samples the claim and is no substitute for the verdicts.
+
+\paragraph{Validation sizes.} On $(2,5)$, $(3,6)$ and $(4,7)$, where EFX is known to exist, the search ends unsatisfiable in every cube, as it must (Table~\ref{tab:res}).
+
+\section{Limitations}
+\begin{itemize}
+\item \emph{Trust in z3.} The verdicts come from two versions of one solver family (5.5.0 for the search and the full re-check, 4.16.0 only for the $(4,7)$ pass). No second independent solver such as cvc5 was run, and no proof object (for example Farkas certificates for the leaves of z3's case split) was produced. A bug shared by both versions could invalidate the result.
+\item \emph{Trusted glue.} The Python code that turns lists into formulas is trusted. Two separately written encoders reduce this risk, but the second one was only run on $(4,7)$ and on sampled $(4,8)$ instances. The reduction lemmas are short hand proofs and were not formalised.
+\item \emph{Scope.} The result covers $n=4$, $m=8$. It is already contained in \cite{afm}, which also covers $m=9$. It does not resolve problem 411; the general additive question remains open. To our knowledge the smallest additive sizes not covered by published results are now four agents with ten goods and five agents with nine goods.
+\item \emph{Status.} This note has not been peer reviewed.
+\end{itemize}
+
+\section{Reproduction}
+The accompanying repository contains the scripts, the logs and the $64$ final lists for $(4,8)$, together with the lists for $(3,6)$ and $(4,7)$. With Python~3 and a C compiler:
+\begin{verbatim}
+python3 -m venv .venv && . .venv/bin/activate && pip install z3-solver
+cd code && cc -O2 -o efxcheck efxcheck.c
+python recheck.py 4 8 10 ../data     # re-solve the published lists
+python cegar_par.py 4 8 10 256       # full search from scratch
+python recheck.py 4 8 10             # re-check the new lists
+\end{verbatim}
+Each re-check prints one line per cube with the verdict \texttt{unsat}, and the search prints one \texttt{UNSAT} line per cube, then \texttt{ALL DONE}. On the hardware above the re-check of the published lists takes about 85 minutes and the full search about four and a half hours. The small sizes take seconds (\texttt{python cegar\_par.py 4 7 10 256}). The published lists let anyone re-derive the verdicts with any QF\_LRA solver without repeating the search.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{need} H. Akrami, S. Mackenzie, A. Mayorov, K. Mehlhorn, S. Srinivas, M. Suzuki and C. Weidenbach.
+EFX need not exist. Preprint, version 4, 10 November 2026.
+\href{https://arxiv.org/abs/2604.18216}{arXiv:2604.18216}.
+\bibitem{afm} E. Alkassar, M. Fouz and K. Mehlhorn.
+Complete EFX allocations exist for four additive agents and up to nine goods. Preprint, 9 August 2026.
+\href{https://arxiv.org/abs/2608.08590}{arXiv:2608.08590}.
+\bibitem{survey} G. Amanatidis, H. Aziz, G. Birmpas, A. Filos-Ratsikas, B. Li, H. Moulin, A. A. Voudouris and X. Wu.
+Fair division of indivisible goods: recent progress and open questions.
+\emph{Artificial Intelligence} \textbf{322} (2023), 103965.
+\href{https://arxiv.org/abs/2208.08782}{arXiv:2208.08782}.
+\bibitem{bcff} B. Berger, A. Cohen, M. Feldman and A. Fiat.
+Almost full EFX exists for four agents.
+\emph{Proceedings of the AAAI Conference on Artificial Intelligence} \textbf{36} (2022), 4826--4833.
+\href{https://arxiv.org/abs/2102.10654}{arXiv:2102.10654}.
+\bibitem{cgm} B. R. Chaudhury, J. Garg and K. Mehlhorn.
+EFX exists for three agents.
+\emph{Journal of the ACM} \textbf{71} (2024), 1--27.
+\href{https://arxiv.org/abs/2002.05119}{arXiv:2002.05119}.
+\bibitem{z3} L. de Moura and N. Bj{\o}rner.
+Z3: an efficient SMT solver.
+In \emph{TACAS 2008}, LNCS 4963, 337--340.
+\bibitem{mahara} R. Mahara.
+Extension of additive valuations to general valuations on the existence of EFX.
+\emph{Mathematics of Operations Research} \textbf{49} (2024), 1263--1277.
+\href{https://arxiv.org/abs/2107.09901}{arXiv:2107.09901}.
+\bibitem{pr} B. Plaut and T. Roughgarden.
+Almost envy-freeness with general valuations.
+\emph{SIAM Journal on Discrete Mathematics} \textbf{34} (2020), 1039--1068.
+\bibitem{pa} ProofAtlas.
+\href{https://www.proofatlas.ai/open-problems/}{Existence of EFX allocations for additive indivisible goods}.
+Open problems, 5 December 2026 edition, rank 411.
+\end{thebibliography}
+\end{document}
