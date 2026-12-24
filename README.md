@@ -5,7 +5,7 @@
 
 [Read the paper (PDF)](Mihci-EFX-Four-Agents-Eight-Goods.pdf) · [LaTeX source](main.tex) · [Search code](code/cegar_par.py) · [Final constraint lists](data-lists.zip) · [Search log](logs/par_n4m8.out) · [Re-check log](logs/recheck_n4m8.out)
 
-This repository contains a computer-assisted verification that every instance with **4 agents, 8 indivisible goods and additive nonnegative valuations** has a complete EFX allocation, in the strong form where removing *any* good from another agent's bundle, zero-valued goods included, must remove envy. The question is [ProofAtlas 411](https://www.proofatlas.ai/open-problems/) (Open Problem 2 of [Amanatidis et al.](https://arxiv.org/abs/2208.08782)). This is a research preprint for review. No claim of priority or peer acceptance is made.
+This repository contains a computer-assisted verification that every instance with **4 agents, 8 indivisible goods and additive nonnegative valuations** has a complete EFX allocation, in the strong form where removing *any* good from another agent's bundle, zero-valued goods included, must remove envy. The question is [ProofAtlas 411](https://www.proofatlas.ai/open-problems/) (Open Problem 2 of [Amanatidis et al.](https://arxiv.org/abs/2208.08782)). This is a research preprint for review. It has not been refereed and no human expert has checked it. No claim of priority is made.
 
 **Priority.** The case (4, 8), and also (4, 9), was proved earlier by [Alkassar, Fouz and Mehlhorn, arXiv:2608.08590](https://arxiv.org/abs/2608.08590) (9 August 2026) with a different certificate method. Our verification was developed before we knew of their work and shares no code with it. Two preprints of December 2026 also contain this case: [Cui, Wang and Wei, arXiv:2612.20620](https://arxiv.org/abs/2612.20620) (n agents, monotone valuations, at most n + 4 goods) and [Li, arXiv:2612.36871](https://arxiv.org/abs/2612.36871) (four additive agents, at most ten goods). Ours is an independent check of (4, 8), not a new theorem. The general additive question stays open.
 
@@ -15,7 +15,7 @@ Each of four agents values each of eight goods by a nonnegative number; a bundle
 
 ## How the proof works
 
-1. **Reduction** (hand proof, Section 3 of the note). Rows can be scaled to sum 1 (an all-zero row is replaced by a uniform row and then reverted), goods sorted by agent 0's values, and agents 1 to 3 sorted by their value of good 0.
+1. **Reduction** (written proof, Section 3 of the note). Rows can be scaled to sum 1 (an all-zero row is replaced by a uniform row and then reverted), goods sorted by agent 0's values, and agents 1 to 3 sorted by their value of good 0.
 2. **Cubes.** The space splits into 64 cubes by the favourite goods c1 of agent 1 and c2 of agent 2 (ties allowed).
 3. **Certificate per cube.** For each cube there is a list S of allocations such that "the profile lies in the cube and no allocation of S is EFX" is unsatisfiable in linear real arithmetic. Then every profile in the cube has an EFX allocation in S.
 4. **Finding the lists.** A counterexample-guided loop: z3 proposes a profile that defeats every allocation in S; a C program enumerates all 4^8 = 65,536 allocations under it; the EFX ones are added to S. Floating point only chooses which allocations to add; an exact integer enumeration takes over when the float pass finds nothing new. The loop ends with UNSAT or with an exactly verified counterexample. None arose.
@@ -109,9 +109,9 @@ Note that `cegar_par.py` resumes from `code/state/`; delete that folder to searc
 ## Limitations
 
 - The verdicts come from z3 (5.5.0, and 4.16.0 for the (4, 7) SMT-LIB pass). No second independent solver was run and no proof object was produced; a bug shared by both z3 versions could invalidate the result.
-- The Python code that turns lists into formulas is trusted. The reduction lemmas are short hand proofs, not formalised.
+- The Python code that turns lists into formulas is trusted. The reduction lemmas have short written proofs, not formalised.
 - The result covers (4, 8) only, which is already contained in Alkassar, Fouz and Mehlhorn. It does not resolve ProofAtlas 411.
 
 ## Contributions
 
-Fırat Mıhcı directed the project. Anthropic Claude designed and ran the search, checked it, did the literature search and drafted the note. The AI credit here records the development process. The manuscript credits the tool in a disclosure and identifies the human author separately.
+Fırat Mıhcı selected the problem, set the direction of the work and its mathematical architecture, and directed the verification, which was carried out with the SMT solver z3 and by AI checks. Anthropic Claude developed the reduction argument, designed and ran the search, checked it, did the literature search and drafted the note. The AI credit here records the development process. The manuscript credits the tool in a disclosure and identifies the human author separately.
