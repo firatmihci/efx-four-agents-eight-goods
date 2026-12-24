@@ -16,12 +16,12 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \title{\vspace{-1.4cm}\bfseries EFX allocations exist for four agents and\\eight additive goods: an independent\\computer-assisted verification}
-\author{F{\i}rat M{\i}hc{\i}\\[3pt]\small Independent Researcher}
-\date{13 December 2026}
+\author{F{\i}rat M{\i}hc{\i}\\[3pt]\small Mihci AI Studios LLC}
+\date{25 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We verify by computer that every fair-division instance with four agents, eight indivisible goods and additive nonnegative valuations has a complete allocation that is envy-free up to any good in the strong sense, where removing any good from another agent's bundle, including a good of value zero, must remove envy. Alkassar, Fouz and Mehlhorn recently announced this case and the case of nine goods with a different machine-checked proof. Our verification was developed before we knew of their work and shares no code with it. After three short reduction lemmas the valuation space splits into 64 regions. For each region, a counterexample-guided search with the SMT solver z3 builds a finite list of allocations and proves that every valuation profile in the region makes one of them EFX. The 64 lists hold 173{,}736 allocations. The search took four and a half hours on one 12-core computer. All 64 unsatisfiability verdicts were reproduced by a second solver configuration. The lists are included, so the verdicts can be re-derived without repeating the search. The verification trusts z3 and produces no proof certificate. It settles one finite size and does not decide the general problem.
+We verify by computer that every fair-division instance with four agents, eight indivisible goods and additive nonnegative valuations has a complete allocation that is envy-free up to any good in the strong sense, where removing any good from another agent's bundle, including a good of value zero, must remove envy. Alkassar, Fouz and Mehlhorn announced this case and the case of nine goods in August 2026 with a different machine-checked proof, and two preprints of December 2026 also cover it: Cui, Wang and Wei prove existence for $n$ agents with monotone valuations and at most $n+4$ goods, and Li treats four additive agents and at most ten goods. Our verification was developed before we knew of their work and shares no code with it. After three short reduction lemmas the valuation space splits into 64 regions. For each region, a counterexample-guided search with the SMT solver z3 builds a finite list of allocations and proves that every valuation profile in the region makes one of them EFX. The 64 lists hold 173{,}736 allocations. The search took four and a half hours on one 12-core computer. All 64 unsatisfiability verdicts were reproduced by a second solver configuration. The lists are included, so the verdicts can be re-derived without repeating the search. The verification trusts z3 and produces no proof certificate. It settles one finite size and does not decide the general problem.
 \par\smallskip\noindent\textit{AI disclosure.} F{\i}rat M{\i}hc{\i} directed the project. Anthropic Claude designed and ran the search, checked it and drafted the note.
 \end{abstract}
 
@@ -32,10 +32,10 @@ There are $n$ agents and a set $M$ of $m$ indivisible goods. Agent $i$ has an ad
 \end{equation}
 Goods of value zero to $i$ are not excluded, so a zero-valued good inside $X_j$ forces $v_i(X_i)\ge v_i(X_j)$. This strong form is sometimes written EFX$_0$; it implies the weaker form that only removes goods of positive value. Whether every additive instance admits an EFX allocation is Open Problem~2 of the survey by Amanatidis et al.\ \cite{survey} and is listed as problem 411 in the 5 December 2026 edition of ProofAtlas \cite{pa}.
 
-EFX allocations exist for two agents \cite{pr} and for three additive agents \cite{cgm}. Mahara proved existence for any number of agents with general monotone valuations when $m\le n+3$ \cite{mahara}. For four additive agents, Berger, Cohen, Feldman and Fiat found EFX allocations that leave at most one good unallocated \cite{bcff}. Beyond additivity, Akrami et al.\ constructed a counterexample with three agents and eight goods under submodular valuations, found with SAT and SMT solvers, which extends to $n\ge3$ and $m\ge n+5$ \cite{need}. No additive counterexample is known. With the results above, the smallest additive sizes left open were four agents with eight or nine goods.
+EFX allocations exist for two agents \cite{pr} and for three additive agents \cite{cgm}. Mahara proved existence for any number of agents with general monotone valuations when $m\le n+3$ \cite{mahara}. For four additive agents, Berger, Cohen, Feldman and Fiat found EFX allocations that leave at most one good unallocated \cite{bcff}. Beyond additivity, Akrami et al.\ constructed a counterexample with three agents and eight goods under submodular valuations, found with SAT and SMT solvers, which extends to $n\ge3$ and $m\ge n+5$ \cite{need}. No additive counterexample is known. With the results above, the smallest additive sizes left open before August 2026 were four agents with eight or nine goods.
 
 \paragraph{Priority.}
-A literature search on 13 December 2026, made after our computation was complete, found the preprint of Alkassar, Fouz and Mehlhorn \cite{afm} (arXiv, 9 August 2026). It proves Theorem~\ref{thm:main} below for $m\le9$ in the same strong form, with a hand-proved lemma layer, a cover of the valuation space by 36{,}152 canonical regions and their refinements, and 122{,}553 QF\_LRA certificates checked with z3 4.16.0. The case $m=8$ is reported there as established twice, by an earlier project at that size and as a corollary of the case $m=9$. The present note is therefore not a new result. It is an independent second verification of the case $m=8$ with a different decomposition, a different encoding and a far smaller computation. We found no other work settling $(4,8)$ or a larger additive size.
+A literature search on 13 December 2026, made after our computation was complete, found the preprint of Alkassar, Fouz and Mehlhorn \cite{afm} (arXiv, 9 August 2026). It proves Theorem~\ref{thm:main} below for $m\le9$ in the same strong form, with a hand-proved lemma layer, a cover of the valuation space by 36{,}152 canonical regions and their refinements, and 122{,}553 QF\_LRA certificates checked with z3 4.16.0. The case $m=8$ is reported there as established twice, by an earlier project at that size and as a corollary of the case $m=9$. The present note is therefore not a new result. It is an independent second verification of the case $m=8$ with a different decomposition, a different encoding and a far smaller computation. Two preprints that appeared in the same month also contain this case. Cui, Wang and Wei \cite{cww} (13 December 2026) prove existence for any number $n$ of agents with monotone valuations and at most $n+4$ goods, without a computer search. Li \cite{li} (22 December 2026) gives a partially computer-assisted proof for four additive agents and at most ten goods. We have read only the abstracts of these two preprints.
 
 \section{The theorem}
 \begin{theorem}\label{thm:main}
@@ -149,7 +149,7 @@ The proof rests on the $64$ verdicts for the final formulas, not on the search h
 \begin{itemize}
 \item \emph{Trust in z3.} The verdicts come from two versions of one solver family (5.5.0 for the search and the full re-check, 4.16.0 only for the $(4,7)$ pass). No second independent solver such as cvc5 was run, and no proof object (for example Farkas certificates for the leaves of z3's case split) was produced. A bug shared by both versions could invalidate the result.
 \item \emph{Trusted glue.} The Python code that turns lists into formulas is trusted. Two separately written encoders reduce this risk, but the second one was only run on $(4,7)$ and on sampled $(4,8)$ instances. The reduction lemmas are short hand proofs and were not formalised.
-\item \emph{Scope.} The result covers $n=4$, $m=8$. It is already contained in \cite{afm}, which also covers $m=9$. It does not resolve problem 411; the general additive question remains open. To our knowledge the smallest additive sizes not covered by published results are now four agents with ten goods and five agents with nine goods.
+\item \emph{Scope.} The result covers $n=4$, $m=8$. It is already contained in \cite{afm}, which also covers $m=9$. It does not resolve problem 411; the general additive question remains open. With the preprints \cite{cww,li}, the smallest additive sizes not covered by results known to us are four agents with eleven goods and five agents with ten goods.
 \item \emph{Status.} This note has not been peer reviewed.
 \end{itemize}
 
@@ -171,6 +171,12 @@ EFX need not exist. Preprint, version 4, 10 November 2026.
 \bibitem{afm} E. Alkassar, M. Fouz and K. Mehlhorn.
 Complete EFX allocations exist for four additive agents and up to nine goods. Preprint, 9 August 2026.
 \href{https://arxiv.org/abs/2608.08590}{arXiv:2608.08590}.
+\bibitem{cww} G. Cui, Z. Wang and Z. Wei.
+The exact threshold for EFX with monotone valuations. Preprint, 13 December 2026.
+\href{https://arxiv.org/abs/2612.20620}{arXiv:2612.20620}.
+\bibitem{li} Y. Li.
+EFX exists for four agents along a cycle or at most ten goods. Preprint, 22 December 2026.
+\href{https://arxiv.org/abs/2612.36871}{arXiv:2612.36871}.
 \bibitem{survey} G. Amanatidis, H. Aziz, G. Birmpas, A. Filos-Ratsikas, B. Li, H. Moulin, A. A. Voudouris and X. Wu.
 Fair division of indivisible goods: recent progress and open questions.
 \emph{Artificial Intelligence} \textbf{322} (2023), 103965.

@@ -1,13 +1,13 @@
 # EFX allocations exist for four agents and eight additive goods: an independent computer-assisted verification
 
-**Fırat Mıhcı** · Independent Researcher  
+**Fırat Mıhcı** · Mihci AI Studios LLC  
 **AI co-author of the repository** · Anthropic Claude
 
 [Read the paper (PDF)](Mihci-EFX-Four-Agents-Eight-Goods.pdf) · [LaTeX source](main.tex) · [Search code](code/cegar_par.py) · [Final constraint lists](data-lists.zip) · [Search log](logs/par_n4m8.out) · [Re-check log](logs/recheck_n4m8.out)
 
 This repository contains a computer-assisted verification that every instance with **4 agents, 8 indivisible goods and additive nonnegative valuations** has a complete EFX allocation, in the strong form where removing *any* good from another agent's bundle, zero-valued goods included, must remove envy. The question is [ProofAtlas 411](https://www.proofatlas.ai/open-problems/) (Open Problem 2 of [Amanatidis et al.](https://arxiv.org/abs/2208.08782)). This is a research preprint for review. No claim of priority or peer acceptance is made.
 
-**Priority.** The case (4, 8), and also (4, 9), was proved earlier by [Alkassar, Fouz and Mehlhorn, arXiv:2608.08590](https://arxiv.org/abs/2608.08590) (9 August 2026) with a different certificate method. Our verification was developed before we knew of their work and shares no code with it. It is an independent second check of (4, 8), not a new theorem. The general additive question stays open.
+**Priority.** The case (4, 8), and also (4, 9), was proved earlier by [Alkassar, Fouz and Mehlhorn, arXiv:2608.08590](https://arxiv.org/abs/2608.08590) (9 August 2026) with a different certificate method. Our verification was developed before we knew of their work and shares no code with it. Two preprints of December 2026 also contain this case: [Cui, Wang and Wei, arXiv:2612.20620](https://arxiv.org/abs/2612.20620) (n agents, monotone valuations, at most n + 4 goods) and [Li, arXiv:2612.36871](https://arxiv.org/abs/2612.36871) (four additive agents, at most ten goods). Ours is an independent check of (4, 8), not a new theorem. The general additive question stays open.
 
 ## What the statement means
 
